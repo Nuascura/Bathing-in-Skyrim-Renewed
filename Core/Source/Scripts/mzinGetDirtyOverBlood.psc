@@ -119,11 +119,7 @@ Function DecayBlood()
     Float HoursPassed = (GameDaysPassed.GetValue() - LocalLastUpdateTime) * 24
     Float DecayPercent = pow(Menu.BloodDecayPerHour, HoursPassed)
 
-    If DecayPercent < 0
-        DecayPercent = 0
-    ElseIf DecayPercent > 1
-        DecayPercent = 1
-    EndIf
+    PapyrusUtil.ClampFloat(DecayPercent, 0.0, 1.0)
     
     Int r = (LogicalAnd((currentTint / 0x10000) as int, 0xFF) * DecayPercent) as int
     Int g = (LogicalAnd((currentTint / 0x100) as int, 0xFF) * DecayPercent) as int
