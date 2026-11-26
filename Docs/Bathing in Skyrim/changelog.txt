@@ -6,6 +6,7 @@ Primary
 Secondary
 - feat: Clear blood by swimming.
 - feat: Blood texture decay.
+- feat: Revert blood tint on hit.
 - feat: Targeted overlay application per owning mod plugin.
 - fix: Function header consistency.
 - fix: HMS mult magnitude values.
@@ -13,8 +14,9 @@ Secondary
 - refactor: Overlay application handling.
 - refactor: Cache FormID retrieval for referencing.
 - refactor: API semantic consistency.
+- refactor: Skip ovl reapply on game load.
 - refactor!: Remove Player Override State.
-- refactor!: Remove BiS_UpdateAlpha / _Dirt
+- refactor!: Remove BiS_UpdateAlpha / _Dirt.
 - chore: Update localization file.
 
 
