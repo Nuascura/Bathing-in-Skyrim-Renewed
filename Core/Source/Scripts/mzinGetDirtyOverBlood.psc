@@ -6,7 +6,6 @@ import Math
 import PO3_Events_AME
 import StorageUtil
 
-FormList Property WeapTypeList Auto
 Keyword Property ActorTypeNPC Auto
 GlobalVariable Property GameDaysPassed Auto
 GlobalVariable Property DirtinessUpdateInterval Auto
@@ -14,7 +13,10 @@ mzinBatheMCMMenu Property Menu Auto
 mzinOverlayUtility Property OlUtil Auto
 mzinBatheQuest Property BatheQuest Auto
 
+Spell Property MarkedForDeath Auto
+
 Actor DirtyActor
+Int DirtyActorFID
 Float LocalLastUpdateTime
 
 ; ---------- Events ----------
@@ -26,11 +28,25 @@ EndEvent
 
 Event OnHitEx(ObjectReference akAggressor, Form akSource, Projectile akProjectile, bool abPowerAttack, bool abSneakAttack, bool abBashAttack, bool abHitBlocked)
     UnregisterForAllHitEventsEx(self)
-    RegisterForSingleUpdate(0.25)
+    DirtyActor.DoCombatSpellApply(MarkedForDeath, akAggressor)
+    RegisterForSingleUpdate(1.0)
+EndEvent
+
+Event OnBiS_KillNear()
+    UnregisterForAllModEvents()
+    If HasStringValue(DirtyActor, "mzin_BloodTexturePrefix")
+        OlUtil.UpdateAlpha("Blood", DirtyActor, 1.0, False)
+        OlUtil.UpdateTint("Blood", DirtyActor, 0xFFFFFF)
+    Else
+        OlUtil.BeginOverlay("Blood", DirtyActor, 1.0)
+    EndIf
+    UpdateDirt()
+    RegisterForSingleUpdateGameTime(DirtinessUpdateInterval.GetValue())
+    RegisterForModEvent("BiS_KillNear_" + DirtyActorFID, "OnBiS_KillNear")
 EndEvent
 
 Event OnUpdate()
-    RenewBloodCycle()
+    RegisterForHitEventEx(self, ActorTypeNPC)
 EndEvent
 
 Event OnUpdateGameTime()
@@ -42,39 +58,18 @@ Event OnUpdateGameTime()
     LocalLastUpdateTime = GameDaysPassed.GetValue()
 EndEvent
 
-; ---------- Core States ----------
-
-State NotBloody
-    Event OnBeginState()
-        RegisterForEvents()
-    EndEvent
-	Event OnUpdate()
-        OlUtil.BeginOverlay("Blood", DirtyActor, 1.0)
-        RenewBloodCycle()
-    EndEvent
-EndState
-
-State IsBloody
-	Event OnUpdate()
-        OlUtil.UpdateAlpha("Blood", DirtyActor, 1.0, False)
-        OlUtil.UpdateTint("Blood", DirtyActor, 0xFFFFFF)
-        RenewBloodCycle()
-    EndEvent
-EndState
-
 ; ---------- Common Functions ----------
 
 Function RegisterForEvents()
-    RegisterForHitEventEx(self, ActorTypeNPC, WeapTypeList, aiBlockFilter = 0)
-    RegisterForHitEventEx(self, aiPowerFilter = 1, aiBlockFilter = 0)
-    RegisterForHitEventEx(self, aiBashFilter = 1, aiBlockFilter = 0)
+    RegisterForHitEventEx(self, ActorTypeNPC)
+    RegisterForModEvent("BiS_KillNear_" + DirtyActorFID, "OnBiS_KillNear")
 EndFunction
 
 Function UpdateDirt()
     If BatheQuest.GetActorDirtinessPercent(DirtyActor) > Menu.BloodDirtyMin
         Return
     EndIf
-    int targetEvent = Create("BiS_IncreaseActorDirtiness_" + DirtyActor.GetFormID())
+    int targetEvent = Create("BiS_IncreaseActorDirtiness_" + DirtyActorFID)
     PushFloat(targetEvent, Menu.BloodDirtyMin)
     PushFloat(targetEvent, 4.2)
     PushFloat(targetEvent, 0.0)
@@ -87,12 +82,7 @@ EndFunction
 
 Function StartBloodCycle(Actor Target)
     DirtyActor = Target
-    
-    if HasStringValue(DirtyActor, "mzin_BloodTexturePrefix")
-        GoToState("IsBloody")
-    else
-        GoToState("NotBloody")
-    endIf
+    DirtyActorFID = Target.GetFormID()
 
     Float LastUpdate = GetFloatValue(DirtyActor, "BiS_LastUpdate", -100.0)
 	Float CurrentGameTime = GameDaysPassed.GetValue()
@@ -108,6 +98,8 @@ Function StartBloodCycle(Actor Target)
 			RegisterForSingleUpdateGameTime(UpdateIntervalInGameTime - (CurrentGameTime - LocalLastUpdateTime))
 		EndIf
 	EndIf
+
+    RegisterForEvents()
 EndFunction
 
 Function DecayBlood()
@@ -126,9 +118,4 @@ Function DecayBlood()
     Int b = (LogicalAnd(currentTint, 0xFF) * DecayPercent) as int
     
     OlUtil.UpdateTint("Blood", DirtyActor, (r * 0x10000) + (g * 0x100) + b)
-EndFunction
-
-Function RenewBloodCycle()
-    UpdateDirt()
-    RegisterForSingleUpdateGameTime(DirtinessUpdateInterval.GetValue())
 EndFunction
