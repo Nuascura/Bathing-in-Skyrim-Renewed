@@ -8,6 +8,7 @@ String[] Areas
 Actor Property PlayerRef Auto
 mzinTextureUtility Property TexUtil Auto
 mzinUtility Property mzinUtil Auto
+TextureSet Property mzinTextureBase Auto
 
 Event OnInit()
 	Areas = new String[4]
@@ -51,9 +52,8 @@ Function ApplyOverlay(Actor akTarget, Bool Gender, String Area, String OverlaySl
 	If !HasOverlays(akTarget)
 		AddOverlays(akTarget)
 	EndIf
+	AddNodeOverrideTextureSet(akTarget, Gender, Node, 6, -1, mzinTextureBase, TRUE)
 	AddNodeOverrideString(akTarget, Gender, Node, 9, 0, TextureToApply, TRUE)
-	AddNodeOverrideInt(akTarget, Gender, Node, 0, 0, 0, TRUE)
-	AddNodeOverrideInt(akTarget, Gender, Node, 7, 0, 0, TRUE)
 	
 	AddNodeOverrideInt(akTarget, Gender, Node, 7, -1, Tint, TRUE)
     AddNodeOverrideInt(akTarget, Gender, Node, 0, -1, 0, TRUE)
@@ -308,14 +308,17 @@ Function RemoveOverlay(String OvlTag, Actor akTarget, Bool UnsetPrefix, Bool Pus
 EndFunction
 
 Function RemoveOverlayNode(Actor akTarget, Bool Gender, String Node)
+	; RemoveNodeOverride(akTarget, Gender, Node, 6, -1)
+	; RemoveNodeOverride(akTarget, Gender, Node, 9, 0)
+	; RemoveNodeOverride(akTarget, Gender, Node, 7, -1)
+	; RemoveNodeOverride(akTarget, Gender, Node, 0, -1)
+	; RemoveNodeOverride(akTarget, Gender, Node, 8, -1)
+	; RemoveNodeOverride(akTarget, Gender, Node, 3, -1)
+	; RemoveNodeOverride(akTarget, Gender, Node, 2, -1)
+
+	RemoveAllNodeNameOverrides(akTarget, Gender, Node)
+
 	AddNodeOverrideString(akTarget, Gender, Node, 9, 0, "actors\\character\\overlays\\default.dds", true)
-	
-	RemoveNodeOverride(akTarget, Gender, Node, 9, 0)
-	RemoveNodeOverride(akTarget, Gender, Node, 7, -1)
-	RemoveNodeOverride(akTarget, Gender, Node, 0, -1)
-	RemoveNodeOverride(akTarget, Gender, Node, 8, -1)
-	RemoveNodeOverride(akTarget, Gender, Node, 2, -1)
-	RemoveNodeOverride(akTarget, Gender, Node, 3, -1)
 EndFunction
 
 Function ReapplyOverlays(Actor akTarget)
