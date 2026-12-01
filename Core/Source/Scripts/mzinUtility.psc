@@ -320,7 +320,12 @@ EndFunction
 
 String Function GetRacePath(Actor TargetActor)
 	If Menu.RaceOverride
-		string s = GetFormModName(GetFormFromEditorID(GetActorRaceEditorID(TargetActor)), false)
+		string s
+		If Init.ISRCS_APIAvailable
+			s = GetFormModName(TargetActor.GetRace(), false)
+		Else
+			s = GetFormModName(GetFormFromEditorID(GetActorRaceEditorID(TargetActor)), false)
+		EndIf
 		If s != "Skyrim.esm"
 			Return s + "\\"
 		EndIf

@@ -1,0 +1,15 @@
+{
+    "$schema": "https://raw.githubusercontent.com/shuc1/race-compatibility-skse/main/res/schema/schema-config",
+    "RCS": {
+        "getRaceExclusions": [
+            {
+                "functions": [
+                    {
+                        "script": "mzinUtility",
+                        "function": "GetRacePath"
+                    }
+                ]
+            }
+        ]
+    }
+}

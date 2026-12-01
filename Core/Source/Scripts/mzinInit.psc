@@ -16,6 +16,7 @@ Bool Property IsOCumInstalled = false Auto Hidden
 Bool Property IsOStimInstalled = false Auto Hidden
 
 Bool Property IsPPA_APIAvailable = false Auto Hidden
+Bool Property ISRCS_APIAvailable = false Auto Hidden
 
 Keyword Property BatheIgnoreItem Auto
 Keyword Property zad_DeviousHeavyBondage Auto Hidden
@@ -133,6 +134,7 @@ EndFunction
 
 Function CheckExternalAPI()
 	IsPPA_APIAvailable = SKSE.GetPluginVersion("AccuratePenetration") >= 262176
+	ISRCS_APIAvailable = SKSE.GetPluginVersion("race-compatibility-skse") >= 0x03000000
 EndFunction
 
 Function SetInternalVariables()
