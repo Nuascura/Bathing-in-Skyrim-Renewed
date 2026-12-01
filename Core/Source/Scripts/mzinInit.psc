@@ -15,6 +15,8 @@ Bool Property IsFrostFallInstalled = false Auto Hidden
 Bool Property IsOCumInstalled = false Auto Hidden
 Bool Property IsOStimInstalled = false Auto Hidden
 
+Bool Property IsPPA_APIAvailable = false Auto Hidden
+
 Keyword Property BatheIgnoreItem Auto
 Keyword Property zad_DeviousHeavyBondage Auto Hidden
 Keyword Property zad_DeviousSuit Auto Hidden
@@ -124,7 +126,13 @@ Int Function DoSoftCheck()
 		i += 1
 	EndIf
 
+	CheckExternalAPI()
+
 	return i
+EndFunction
+
+Function CheckExternalAPI()
+	IsPPA_APIAvailable = SKSE.GetPluginVersion("AccuratePenetration") >= 262176
 EndFunction
 
 Function SetInternalVariables()
