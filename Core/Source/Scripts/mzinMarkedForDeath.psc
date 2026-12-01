@@ -11,7 +11,7 @@ Event OnEffectStart(Actor Target, Actor Caster)
     EndIf
 EndEvent
 
-Event OnDeath(Actor akKiller)
+Event OnDying(Actor akKiller)
     if akKiller && Victim && Victim.GetDistance(akKiller) < 500
         Send(Create("BiS_KillNear_" + akKiller.GetFormID()))
     EndIf
