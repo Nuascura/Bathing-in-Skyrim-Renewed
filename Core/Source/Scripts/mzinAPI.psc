@@ -53,8 +53,3 @@ Bool Function IsActorInWater(Actor akActor) global
 	mzinBatheQuest BatheQuest = GetBatheQuest()
 	return BatheQuest.IsInWater(akActor) || BatheQuest.IsUnderWaterfall(akActor)
 EndFunction
-
-; Outward - PPA API
-Function PPA_WashActor(Actor akActor) global
-	AccuratePenetration.WashActor(akActor)
-EndFunction

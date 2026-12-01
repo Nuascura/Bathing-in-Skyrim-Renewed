@@ -146,7 +146,7 @@ Function WashActor(Actor DirtyActor, MiscObject WashProp = none, Bool DoShower =
 	mzinInterfaceOCum.OCClearCum(Init.OCA_API, DirtyActor)
 	mzinInterfaceFadeTats.FadeTats(Init.FadeTats_API, DirtyActor, DoFullClean, Menu.FadeTatsFadeTime, Menu.FadeTatsSoapMult)
 	If Init.IsPPA_APIAvailable
-		mzinAPI.PPA_WashActor(DirtyActor)
+		AccuratePenetration.WashActor(DirtyActor)
 	EndIf
 	mzinUtil.Send_BatheEvent(DirtyActor as Form, DoPlayerTeammates)
 EndFunction
