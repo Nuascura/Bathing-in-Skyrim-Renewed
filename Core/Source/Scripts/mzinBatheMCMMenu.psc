@@ -109,6 +109,7 @@ Bool Property LogNotification = True Auto Hidden
 Bool Property LogTrace = False Auto Hidden
 bool Property ConfigWarn = True Auto Hidden
 Bool Property SkipItemHash = False Auto Hidden
+Bool Property ReapplyOverlaysOnLoad = False Auto Hidden
 
 ; local variables
 string[] ModVersionCache
@@ -643,6 +644,7 @@ Function DisplayAuxiliaryPage()
 	LogTraceID_T = AddToggleOption("$BIS_L_LOGTRACE", LogTrace)
 	ConfigWarnID_T = AddToggleOption("$BIS_L_CONFIGWARN", ConfigWarn)
 	SkipItemHashID_T = AddToggleOption("$BIS_L_SKIPITEMHASH", SkipItemHash)
+	ReapplyOverlaysOnLoadID_T = AddToggleOption("$BIS_L_REAPPLYOVERLAYSONLOAD", ReapplyOverlaysOnLoad)
 	
 	SetCursorPosition(1)
 
@@ -952,6 +954,9 @@ Function HandleOnOptionDefaultAuxiliaryPage(Int OptionID)
 	ElseIf OptionID == SkipItemHashID_T
 		SkipItemHash = false
 		SetToggleOptionValue(OptionID, SkipItemHash)
+	ElseIf OptionID == ReapplyOverlaysOnLoadID_T
+		ReapplyOverlaysOnLoad = false
+		SetToggleOptionValue(OptionID, ReapplyOverlaysOnLoad)
 	Endif
 EndFunction
 
@@ -1169,6 +1174,8 @@ Function HandleOnOptionHighlightAuxiliaryPage(Int OptionID)
 		SetInfoText("$BIS_DESC_CONFIGWARN")
 	ElseIf OptionID == SkipItemHashID_T
 		SetInfoText("$BIS_DESC_SKIPITEMHASH")
+	ElseIf OptionID == ReapplyOverlaysOnLoadID_T
+		SetInfoText("$BIS_DESC_REAPPLYOVERLAYSONLOAD")
 	endIf
 EndFunction
 
@@ -1409,6 +1416,9 @@ Function HandleOnOptionSelectAuxiliaryPage(Int OptionID)
 	ElseIf OptionID == SkipItemHashID_T
 		SkipItemHash = !SkipItemHash
 		SetToggleOptionValue(OptionID, SkipItemHash)
+	ElseIf OptionID == ReapplyOverlaysOnLoadID_T
+		ReapplyOverlaysOnLoad = !ReapplyOverlaysOnLoad
+		SetToggleOptionValue(OptionID, ReapplyOverlaysOnLoad)
 	Endif
 EndFunction
 
@@ -2247,6 +2257,7 @@ Bool Function SavePapyrusSettings()
 	SetIntValue(config, "LogTrace", LogTrace as int)
 	SetIntValue(config, "ConfigWarn", ConfigWarn as int)
 	SetIntValue(config, "SkipItemHash", SkipItemHash as int)
+	SetIntValue(config, "ReapplyOverlaysOnLoad", ReapplyOverlaysOnLoad as int)
 	
 	Save(config)
 
@@ -2359,6 +2370,7 @@ Bool Function LoadPapyrusSettings(Bool abSilent = false)
 	LogTrace = GetIntValue(config, "LogTrace", LogTrace as int)
 	ConfigWarn = GetIntValue(config, "ConfigWarn", ConfigWarn as int)
 	SkipItemHash = GetIntValue(config, "SkipItemHash", SkipItemHash as int)
+	ReapplyOverlaysOnLoad = GetIntValue(config, "ReapplyOverlaysOnLoad", ReapplyOverlaysOnLoad as int)
 	
 	SetLocalArrays()
 	BathePlayer.RegisterHotKeys()
@@ -2556,5 +2568,6 @@ Int LogNotificationID_T
 Int LogTraceID_T
 Int ConfigWarnID_T
 Int SkipItemHashID_T
+Int ReapplyOverlaysOnLoadID_T
 
 ; --------------------------------------------

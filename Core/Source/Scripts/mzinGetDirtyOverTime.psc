@@ -92,7 +92,9 @@ Event OnPlayerLoadGame()
 	if GetState() == DefaultState
 		RegisterForEvents()
 	endIf
-	;Send(Create("BiS_UpdateActorsAll"))
+	if Menu.ReapplyOverlaysOnLoad
+		Send(Create("BiS_UpdateActorsAll"))
+	endIf
 EndEvent
 
 ; ---------- Mod Events ----------
@@ -104,12 +106,6 @@ Event OnBiS_UpdateActorsAll()
 		OnDeath(none)
 	ElseIf DirtyActor.Is3DLoaded()
 		OlUtil.ReapplyOverlays(DirtyActor)
-
-		;Nioverride.ApplyNodeOverrides(DirtyActor)
-
-		;if DirtyActor.IsOnMount()
-			;DirtyActor.QueueNiNodeUpdate()
-		;endIf
 	EndIf
 EndEvent
 
